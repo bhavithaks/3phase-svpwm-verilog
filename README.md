@@ -39,16 +39,16 @@ gtkwave svpwm.vcd
 
 ## Waveforms
 
-
 **SVPWM duty cycles (unsigned)**  
 `duty_a_out`, `duty_b_out`, and `duty_c_out` shifted 120° apart with flattened peaks (`976`) and troughs (`24`).
-![SVPWM Saddle Wave](docs/svpwm_saddle_wave.png)
+![SVPWM Saddle Wave](rtl/docs/svpwm_saddlewave.png)
 
 **Dead-time gap**  
 Zoomed into `pwm_h` and `pwm_l` showing the 150 ns gap where both stay low before the opposite switch turns on.
-![Dead-Time Gap](docs/deadtime_gap.png)
+![Dead-Time Gap](rtl/docs/deadtime_gap.png)
 
 **Fault-trip shutdown**  
 All gate outputs drop to `0` as soon as `fault_trip` goes high.
-![Fault Trip](docs/fault_trip.png)
+![Fault Trip](rtl/docs/fault_trip.png)
+
 
