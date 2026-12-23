@@ -21,22 +21,30 @@ Verilog implementation of a 3-phase SVPWM controller with adjustable dead-time a
 │   └── fault_trip.png
 └── .gitignore
 ```
+## Simulation Setup
+- **Clock:** 100 MHz (10 ns period)
+- **Carrier range:** 0 – 1000
+- **Input sine amplitude:** 550 (tested above 500 to check SVPWM headroom — duty peaks at `976` and troughs at `24`)
+- **Dead-time:** `15` clocks (150 ns) — **0 shoot-through errors**
+- **Fault test:** `fault_trip` asserted at `i = 300` (3,000 ns) — both `pwm_h` and `pwm_l` drop to `0` on the next clock edge
 
-Simulation Setup
-Clock: 100 MHz (10 ns period)
-Carrier range: 0 – 1000
-Input sine amplitude: 550 (tested above 500 to check SVPWM headroom — duty peaks at 976 and troughs at 24)
-Dead-time: 15 clocks (150 ns) — 0 shoot-through errors
-Fault test: fault_trip asserted at i = 300 (3,000 ns) — both pwm_h and pwm_l drop to 0 on the next clock edge
-
+### How to Run
+Using Icarus Verilog locally:
+```bash
 iverilog -Wall -g2012 -o svpwm.vvp rtl/*.v tb/svpwm_tb.v
 vvp svpwm.vvp
 gtkwave svpwm.vcd
+### Waveform
 
-Waveforms
-SVPWM duty cycles (unsigned)
-duty_a_out, duty_b_out, and duty_c_out shifted 120° apart with flattened peaks (976) and troughs (24).
-Dead-time gap
-Zoomed into pwm_h and pwm_l showing the 150 ns gap where both stay low before the opposite switch turns on.
-Fault-trip shutdown
-All gate outputs drop to 0 as soon as fault_trip goes high.
+**SVPWM duty cycles (unsigned)**  
+`duty_a_out`, `duty_b_out`, and `duty_c_out` shifted 120° apart with flattened peaks (`976`) and troughs (`24`).
+![SVPWM Saddle Wave](docs/svpwm_saddle_wave.png)
+
+**Dead-time gap**  
+Zoomed into `pwm_h` and `pwm_l` showing the 150 ns gap where both stay low before the opposite switch turns on.
+![Dead-Time Gap](docs/deadtime_gap.png)
+
+**Fault-trip shutdown**  
+All gate outputs drop to `0` as soon as `fault_trip` goes high.
+![Fault Trip](docs/fault_trip.png)
+
