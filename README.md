@@ -29,6 +29,11 @@ Carrier range: 0 – 1000
 Input sine amplitude: 550 (tested above 500 to check SVPWM headroom — duty peaks at 976 and troughs at 24)
 Dead-time: 15 clocks (150 ns) — 0 shoot-through errors
 Fault test: fault_trip asserted at i = 300 (3,000 ns) — both pwm_h and pwm_l drop to 0 on the next clock edge
+
+iverilog -Wall -g2012 -o svpwm.vvp rtl/*.v tb/svpwm_tb.v
+vvp svpwm.vvp
+gtkwave svpwm.vcd
+
 Waveforms
 SVPWM duty cycles (unsigned)
 duty_a_out, duty_b_out, and duty_c_out shifted 120° apart with flattened peaks (976) and troughs (24).
