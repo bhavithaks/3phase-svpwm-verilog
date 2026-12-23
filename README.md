@@ -8,18 +8,21 @@ Verilog implementation of a 3-phase SVPWM controller with adjustable dead-time a
 - `tb/svpwm_tb.v` — Sweeps a full 360° cycle, checks for shoot-through overlap on every clock edge, and injects a fault near the end of the cycle.
 
 ## Repo Layout
-```text
+
+```
 ├── rtl/
-│   ├── svpwm_duty_gen.v
+│   ├── docs/
+│   │   ├── deadtime_gap.png
+│   │   ├── fault_trip.png
+│   │   └── svpwm_saddlewave.png
 │   ├── pwm_deadtime_trip.v
+│   ├── svpwm_duty_gen.v
 │   └── svpwm_top.v
 ├── tb/
 │   └── svpwm_tb.v
-├── docs/
-│   ├── svpwm_saddle_wave.png
-│   ├── deadtime_gap.png
-│   └── fault_trip.png
-└── .gitignore
+└── README.md
+```
+
 ```
 ## Simulation Setup
 - **Clock:** 100 MHz (10 ns period)
