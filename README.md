@@ -1,7 +1,4 @@
-# 3phase-svpwm-verilog
-Verilog implementation of a 3-phase SVPWM generator with adjustable dead-time and 1-cycle fault shutdown.
 # 3-Phase SVPWM & Dead-Time Controller
-
 Verilog implementation of a 3-phase SVPWM controller with adjustable dead-time and a 1-cycle fault-trip shutdown. Built to practice inverter gate-drive logic and simulated in Icarus Verilog.
 
 ## What's Inside
@@ -23,6 +20,8 @@ Verilog implementation of a 3-phase SVPWM controller with adjustable dead-time a
 │   ├── deadtime_gap.png
 │   └── fault_trip.png
 └── .gitignore
+```
+
 Simulation Setup
 Clock: 100 MHz (10 ns period)
 Carrier range: 0 – 1000
