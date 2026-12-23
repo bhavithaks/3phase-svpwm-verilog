@@ -34,7 +34,11 @@ Using Icarus Verilog locally:
 iverilog -Wall -g2012 -o svpwm.vvp rtl/*.v tb/svpwm_tb.v
 vvp svpwm.vvp
 gtkwave svpwm.vcd
-### Waveform
+gtkwave svpwm.vcd
+```
+
+## Waveforms
+
 
 **SVPWM duty cycles (unsigned)**  
 `duty_a_out`, `duty_b_out`, and `duty_c_out` shifted 120° apart with flattened peaks (`976`) and troughs (`24`).
