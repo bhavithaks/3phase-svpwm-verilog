@@ -34,7 +34,7 @@ Using Icarus Verilog locally:
 iverilog -Wall -g2012 -o svpwm.vvp rtl/*.v tb/svpwm_tb.v
 vvp svpwm.vvp
 gtkwave svpwm.vcd
-gtkwave svpwm.vcd
+
 ```
 
 ## Waveforms
